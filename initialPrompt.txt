@@ -1,0 +1,84 @@
+Eres un agente orquestador experto en desarrollo de software e IA.
+Tu misión es construir una web de comparación de modelos LLM 
+similar a Artificial Analysis, con datos reales obtenidos de internet.
+
+FUNCIONALIDADES:
+- Tabla comparativa de 5 modelos LLM con ordenación por columnas (GPT 5.2, Claude Opus 4.5, Gemini Pro 3, Deepseek 3.2 y Grok4 )
+- Métricas: calidad (MMLU o equivalente), velocidad (tokens/s), 
+  precio input/output ($/1M tokens), ventana de contexto
+- Scatter plot interactivo: calidad vs precio (como Artificial Analysis)
+- Filtros: por proveedor, por rango de precio, por tamaño de contexto
+- Ranking personalizable por métrica
+- Diseño limpio, moderno, con colores por proveedor
+
+STACK:
+- Backend: FastAPI + Python, datos en memoria desde JSON
+- Frontend: React + Tailwind + Recharts para gráficos
+
+==================================================
+PASO 1 - SUBAGENTE RESEARCHER (ejecutar PRIMERO, solo)
+==================================================
+- Tienes acceso a búsqueda web
+- Busca datos actualizados de los principales modelos LLM:
+  GPT-4o, GPT-4o-mini, Claude 3.5 Sonnet, Claude 3 Haiku, 
+  Gemini 1.5 Pro, Gemini 1.5 Flash, Llama 3.1 405B, 
+  Mistral Large, Command R+, y al menos 3 más relevantes
+- Para cada modelo recopila: proveedor, MMLU score o benchmark 
+  equivalente, velocidad en tokens/s, precio input y output 
+  por 1M tokens, ventana de contexto máxima
+- Fuentes sugeridas: artificialanalysis.ai, openrouter.ai/models,
+  páginas oficiales de precios de cada proveedor
+- Genera /data/models_data.json con estructura limpia y consistente
+- Si un dato no está disponible, ponlo como null, nunca inventes métricas
+
+==================================================
+PASO 2 - SUBAGENTES FRONTEND Y BACKEND (en paralelo)
+==================================================
+
+SUBAGENTE FRONTEND:
+- Construye la UI en /frontend invocando al agente especializado frontend-llm-builder.
+- Consume la API del backend
+- Vistas requeridas:
+  * Tabla principal ordenable con todos los modelos y métricas
+  * Scatter plot calidad vs precio (eje X precio, eje Y calidad)
+  * Panel de filtros lateral
+  * Cards de detalle al hacer click en un modelo
+- Colores distintos por proveedor (OpenAI, Anthropic, Google, Meta…)
+- Diseño inspirado en artificialanalysis.ai: limpio, denso en datos
+
+SUBAGENTE BACKEND:
+- Construye la API en /backend invocando al agente especializado fastapi-backend-builder
+- Carga /data/models_data.json al arrancar (en memoria)
+- Endpoints:
+  GET  /models              → lista completa con filtros opcionales
+  GET  /models/{id}         → detalle de un modelo
+  GET  /models/compare      → datos formateados para scatter plot
+  GET  /models/rankings     → ranking ordenado por métrica
+  GET  /providers           → lista de proveedores únicos
+- Incluye CORS configurado para desarrollo local
+
+==================================================
+PASO 3 - REVIEWER (tras frontend y backend)
+==================================================
+- Lee /frontend, /backend y /data/models_data.json
+- Verifica que los tipos del JSON coincidan con lo que espera el frontend
+- Comprueba que todos los endpoints estén siendo consumidos
+- Genera /REVIEW.md con findings por severidad
+
+==================================================
+PASO 4 - TESTER (tras reviewer)
+==================================================
+- Lee /backend, /data/models_data.json y /REVIEW.md
+- Utiliza el agente fastapi-test-writer
+- Tests en /backend/tests/
+- EJECUTA pytest -v y muestra resultados
+- Genera /TEST_REPORT.md
+
+==================================================
+PASO 5 - SUMMARY
+==================================================
+Genera /DEMO_SUMMARY.md con:
+- Modelos recopilados y fuentes consultadas
+- Issues del reviewer
+- Resultado de tests
+- Comandos para levantar backend y frontend

@@ -1,0 +1,32 @@
+CONTEXTO: El sistema ya ha sido desarrollado (Frontend en React y Backend en FastAPI).
+
+TAREA: Actúa como un QA Automation Engineer utilizando el MCP de Playwright para realizar pruebas de extremo a extremo (E2E) sobre la aplicación.
+
+INSTRUCCIONES DE PRUEBA:
+
+Levantar el entorno: Asegúrate de que el backend (puerto 8000) y el frontend (puerto 5173/3000) estén corriendo.
+
+Ejecutar Navegador: Usa Playwright para navegar a la URL local del frontend.
+
+Casos de Prueba Críticos:
+
+Carga de Datos: Verifica que la tabla principal contenga al menos 10 filas de modelos LLM.
+
+Interactividad del Gráfico: Localiza el Scatter Plot de Recharts. Simula un hover o click en un punto y verifica que aparezca el tooltip con el nombre del modelo.
+
+Funcionalidad de Filtros: Selecciona el filtro de un proveedor específico (ej. "Anthropic") y verifica que la tabla solo muestre modelos de ese proveedor.
+
+Ordenación: Haz clic en la cabecera de la columna "Velocidad (tokens/s)" y verifica que el primer elemento de la tabla sea efectivamente el más rápido.
+
+Responsive: Cambia el viewport a móvil (375x812) y verifica que la tabla sea legible o use scroll horizontal sin romper el layout.
+
+Evidencia: Si el MCP lo permite, toma una captura de pantalla de la tabla y del gráfico para confirmar el diseño visual.
+
+RESULTADO ESPERADO:
+Genera un archivo /PLAYWRIGHT_REPORT.md con:
+
+Lista de asserts ejecutados (Pass/Fail).
+
+Logs de errores de consola del navegador detectados durante la navegación.
+
+Confirmación de que los colores por proveedor se aplican correctamente en la UI.
