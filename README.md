@@ -1,7 +1,7 @@
 Backend:
 cd C:\Workspace\ai-eval-demo\backend
-C:\Users\theda\AppData\Local\Python\bin\python.exe -m pip install -r requirements.txt
-C:\Users\theda\AppData\Local\Python\bin\python.exe -m uvicorn main:app --reload
+pip install -r requirements.txt
+uvicorn main:app --reload
 
 # → http://localhost:8000/docs
 
