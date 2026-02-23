@@ -1,7 +1,20 @@
 {
   "permissions": {
     "allow": [
-      "WebSearch"
+      "WebSearch",
+      "Bash(ls:*)",
+      "Bash(git -C /c/Workspace/ai-eval-demo log --oneline -10)",
+      "Bash(git -C /c/Workspace/ai-eval-demo branch -a)",
+      "Bash(python3 -m pip install:*)",
+      "Bash(py:*)",
+      "Bash(\"C:\\\\Users\\\\theda\\\\AppData\\\\Local\\\\Python\\\\bin\\\\python.exe\" -m pytest tests/ -v)",
+      "Bash(python3 -m pytest:*)",
+      "Bash(curl:*)",
+      "mcp__playwright__browser_wait_for",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_run_code",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_take_screenshot"
     ]
   }
 }
